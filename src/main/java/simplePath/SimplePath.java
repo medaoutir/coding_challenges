@@ -13,7 +13,7 @@ public class SimplePath {
         String canonicalPath = "";
         Stack<String> fileStack = new Stack<>();
         List<String> files = Arrays.stream(path.split("/")).filter(((Predicate<String>) String::isEmpty).negate()).collect(Collectors.toList());
-        files.stream().forEach(file -> {
+        files.forEach(file -> {
             if (!fileStack.isEmpty() && "..".equals(file)) {
                 fileStack.pop();
             } else if (!Arrays.asList("..",".", "/").contains(file)) {
